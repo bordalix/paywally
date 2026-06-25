@@ -31,8 +31,16 @@ body {
   text-align: center;
 }
 
+#notify {
+  color: #646cff;
+  font-weight: 500;
+  margin: 1rem auto;
+  min-height: 1.5rem;
+}
+
 #qrcode {
   margin: 0 auto;
+  cursor: pointer;
   max-width: 420px;
 }
 

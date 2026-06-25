@@ -38,18 +38,19 @@ export function showPaymentInfo(invoice: string): void {
   const color = '#000'
   document.querySelector<HTMLButtonElement>('#pay')!.style.display = 'none'
   document.querySelector<HTMLDivElement>('#qrcode')!.innerHTML = `
-    <qr-code 
-      contents="${invoice}"
-      module-color="${color}"
-      position-ring-color="${color}"
-      position-center-color="${color}"
-      style="
-        background-color: #fff;
-        height: 420px;
-        width: 420px;
-        margin: 2rem auto;
-      "
-    ></qr-code>
-    <p style="word-wrap: break-word">${invoice}</p>
+    <div onClick="copyTextToClipboard('${invoice}')">
+      <qr-code
+        contents="${invoice}"
+        module-color="${color}"
+        position-ring-color="${color}"
+        position-center-color="${color}"
+        style="
+          background-color: #fff;
+          margin: 2rem auto;
+          width: 100%;
+        "
+      ></qr-code>
+      <p style="word-wrap: break-word">${invoice}</p>
+    </div>
   `
 }
