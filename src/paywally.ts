@@ -1,6 +1,6 @@
 import { EncryptedDirectMessage } from 'nostr-tools/kinds'
 import {
-  getEncodedTokenV4,
+  getEncodedToken,
   type MeltQuoteBolt11Response,
   type MintQuoteBolt11Response,
   MintQuoteState,
@@ -159,7 +159,7 @@ export class Paywally {
     this.debug('meltQuote', this.meltQuote)
 
     // check fees are covered
-    if (this.options.feeSats <= this.meltQuote.fee_reserve) {
+    if (this.options.feeSats <= Number(this.meltQuote.fee_reserve)) {
       throw new Error('Not enough fees reserved to cover network fees')
     }
 
@@ -199,7 +199,7 @@ export class Paywally {
         this.debug('meltResponse', meltResponse)
         // send change token via Nostr
         await this.sendViaNostr(
-          getEncodedTokenV4({
+          getEncodedToken({
             proofs: [...meltResponse.change, ...proofsToKeep],
             mint: this.options.mintUrl,
             memo: 'paywally',
