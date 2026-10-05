@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/paywall.svg" />
+    <link rel="icon" type="image/svg+xml" href="/paywally.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Paywally</title>
   </head>
@@ -22,19 +22,19 @@
   </body>
   <script>
     function notify(message) {
-      const notify = document.getElementById('notify')
+      const notify = document.getElementById("notify")
       if (!notify) return
       notify.innerText = message
-      setTimeout(() => (notify.innerText = ''), 2100)
+      setTimeout(() => (notify.innerText = ""), 2100)
     }
     function copyTextToClipboard(text) {
       if (!navigator.clipboard) return
       navigator.clipboard
         .writeText(text)
-        .then(() => notify('Copied to clipboard'))
+        .then(() => notify("Copied to clipboard"))
         .catch((err) => {
-          notify('Failed to copy')
-          console.error('Failed to copy text: ', err)
+          notify("Failed to copy")
+          console.error("Failed to copy text: ", err)
         })
     }
   </script>
