@@ -47,7 +47,7 @@ export class Paywally {
     options: PaywallyOptions,
     onInvoice?: (invoice: string) => void,
     onPayment?: (paid: boolean) => void,
-    onError?: (error: string) => void
+    onError?: (error: string) => void,
   ) {
     this.options = options
     this.wallet = wallet
@@ -108,7 +108,7 @@ export class Paywally {
     options: PaywallyOptions,
     onInvoice?: (invoice: string) => void,
     onPayment?: (paid: boolean) => void,
-    onError?: (error: string) => void
+    onError?: (error: string) => void,
   ): Promise<Paywally> {
     // validate options
     const { feeSats, npubkey, nrelays, mintUrl, myLnurl, paySats } = options
@@ -203,7 +203,7 @@ export class Paywally {
             proofs: [...meltResponse.change, ...proofsToKeep],
             mint: this.options.mintUrl,
             memo: 'paywally',
-          })
+          }),
         )
         this.debug('payment successful, change sent via Nostr')
         return true
@@ -247,7 +247,9 @@ export class Paywally {
     if (!data.callback) throw new Error('Callback url not present in response')
     if (data.minSendable > amount * 1000) throw new Error('Amount below minimum')
     if (data.maxSendable < amount * 1000) throw new Error('Amount above maximum')
-    const json = await this.curl<InvoiceResponse>(`${data.callback}?amount=${amount * 1000}`)
+    const newCallback = new URL(data.callback) // add amount as query parameter
+    newCallback.searchParams.set('amount', String(amount * 1000))
+    const json = await this.curl<InvoiceResponse>(newCallback.toString())
     if (!json.pr) throw new Error('Unable to get invoice')
     return json.pr
   }
